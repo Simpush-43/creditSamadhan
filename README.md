@@ -65,7 +65,9 @@ No build step and no dependencies.
 
 ```
 .
-├── index.html   # markup, styles and script in one file
+├── index.html
+├── style.css
+├── script.js  
 └── README.md
 ```
 
