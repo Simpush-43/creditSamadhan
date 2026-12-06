@@ -4,7 +4,7 @@ A simple, responsive EMI calculator. Enter the loan amount, interest rate and te
 
 Built as a sample task for the Credit Samadhaan Software Development Internship.
 
-**Live demo:** _add your GitHub Pages / CodeSandbox link here_
+**Live demo:** https://simpush-43.github.io/creditSamadhan/
 
 ## Features
 
