@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMI Calculator | Loan amount, rate and tenure</title>
+<meta name="description" content="Work out your monthly EMI, total interest and total repayment for any loan.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>EMI calculator</h1>
+  <p class="lead">Enter the loan amount, interest rate and tenure to see your monthly EMI, the total interest you will pay and how the loan reduces year by year.</p>
+
+  <div class="layout">
+    <section class="panel" aria-label="Loan details">
+      <div class="field">
+        <div class="field-head">
+          <label for="amount">Loan amount</label>
+          <div class="input-box" id="box-amount"><span>₹</span><input id="amount" type="text" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <input id="amount-range" type="range" min="10000" max="10000000" step="10000" aria-label="Loan amount slider">
+        <div class="range-ends"><span>₹10,000</span><span>₹1 crore</span></div>
+        <p class="err" id="err-amount" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="rate">Interest rate (per year)</label>
+          <div class="input-box" id="box-rate"><input id="rate" type="text" inputmode="decimal" autocomplete="off"><span>%</span></div>
+        </div>
+        <input id="rate-range" type="range" min="1" max="40" step="0.1" aria-label="Interest rate slider">
+        <div class="range-ends"><span>1%</span><span>40%</span></div>
+        <p class="err" id="err-rate" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="tenure">Tenure</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="input-box" id="box-tenure"><input id="tenure" type="text" inputmode="numeric" autocomplete="off"></div>
+            <div class="unit-toggle" role="group" aria-label="Tenure unit">
+              <button type="button" id="u-years" aria-pressed="true">Years</button>
+              <button type="button" id="u-months" aria-pressed="false">Months</button>
+            </div>
+          </div>
+        </div>
+        <input id="tenure-range" type="range" aria-label="Tenure slider">
+        <div class="range-ends"><span id="t-min"></span><span id="t-max"></span></div>
+        <p class="err" id="err-tenure" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Result" aria-live="polite">
+      <p class="result-label">Your monthly EMI</p>
+      <p class="emi" id="emi">–</p>
+      <p class="emi-sub" id="emi-sub">&nbsp;</p>
+
+      <div class="split-bar" aria-hidden="true"><div class="p" id="bar-p"></div><div class="i" id="bar-i"></div></div>
+      <dl>
+        <div class="row"><dt><span class="dot" style="background:var(--brand)"></span>Principal amount</dt><dd id="r-principal">–</dd></div>
+        <div class="row"><dt><span class="dot" style="background:var(--interest)"></span>Total interest</dt><dd id="r-interest">–</dd></div>
+        <div class="row"><dt>Total repayment</dt><dd id="r-total">–</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="panel schedule" aria-label="Yearly repayment schedule">
+    <h2>Repayment schedule by year</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr></thead>
+        <tbody id="schedule"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="note">
+    <p><strong>Every EMI counts towards your credit score.</strong> A late or missed EMI is reported to the credit bureaus, and payment history is the biggest factor in your CIBIL score. Set up auto-debit so you never miss a due date.</p>
+    <p>Before you borrow, check your report for errors: <a href="https://creditsamadhaan.com/guides/how-to-improve-cibil-score/" target="_blank" rel="noopener">How to improve your CIBIL score</a>.</p>
+  </div>
+
+  <p class="fine">This is an estimate using the standard reducing-balance formula. Your lender's actual EMI may differ because of rounding, processing fees, insurance or the date your first EMI falls due. Check the final figure in your loan agreement. Nothing here guarantees loan approval or a credit score.</p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
